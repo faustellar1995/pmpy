@@ -1,0 +1,37 @@
+创建基于pyqt5的自用项目管理软件
+    - 核心数据结构为(可能根据需要添加):
+        Category
+            str name
+            list<Project> projects
+        Project核心字段为
+            str 目录
+            str 项目名(默认为目录名)
+            str category
+        
+    - 可以通过browse/拖动的方式将文件夹录入作为项目
+    - 布局
+        左侧为category列表(可折叠/恢复, 快捷键Ctrl+B)
+            Category可以增删改查(右键菜单与底部按钮)
+            是复选框模式
+                一个UnCategorized, 以及其他category
+                有一个All按钮
+            将Project拖动到对应Category即录入, 为避免混乱, 每个Project只能属于一个Category
+        中间为project列
+            Project可以右键菜单增删改查
+        右侧为选中project的文件树, 可以折叠, 双击打开文件
+        右底部为一些区, 可以用系统的 cursor/visualstudio/explorer 打开对应文件夹
+    - 注意数据持久化
+
+思考可能的补充与改进, 我确认后开始执行
+
+
+1. 文件树默认只显示一级
+2. 可以, 考虑到可能的性能问题, 在加载时根据Project列表确定一组category这样, 运行时处理category, 关闭时自动保存由categories写回projects
+34. 最近打开的10个项目在中间列加粗处理, 搜索与导入导出要加
+
+
+当使用visual studio打开时, 先尝试找到当前目录下的.sln文件, 打开sln文件, 没有再打开文件夹
+cursor应该从系统环境中找到csr对应目标, (或者等价于Win+R 后 "csr folderpath"), 我之前手动将cursor.exe创建快捷方式重命名为csr到了系统路径下
+
+添加使用pythonw打开: 检测当前文件夹是否有main.py, 若有使用系统环境的pythonw.exe打开main.py, 否则弹窗提示
+
